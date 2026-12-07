@@ -1,0 +1,1008 @@
+Main samajh gaya, aapko wahi pehla format chahiye jisme saare naye badlaav shamil hon. Yeh raha aapka complete, updated HTML file code—bas isey copy karke save kar lein.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYBE UNISEX SALON — Digital Loyalty Card</title>
+  <style>
+    :root {
+      --bg-dark: #0b0b0c;
+      --card-dark: #151518;
+      --card-elevated: #1e1e23;
+      --gold-light: #f3d78a;
+      --gold-main: #d4af37;
+      --gold-dark: #9e7b1c;
+      --text-main: #f8f6f0;
+      --text-muted: #a69f8f;
+      --border-gold: rgba(212, 175, 55, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1c1912 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-dark));
+      color: #111;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .royal-card {
+      background: linear-gradient(160deg, #191815 0%, #101012 100%);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 20px;
+      padding: 20px 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), inset 0 0 24px rgba(212, 175, 55, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .royal-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    /* Unisex Salon Hero Banner */
+    .hero-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(15, 15, 18, 0.9));
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .model-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-main);
+      background: radial-gradient(circle, #2a2417 0%, #121214 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .model-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-header {
+      text-align: center;
+      flex: 1;
+    }
+
+    .monogram {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1px;
+      background: radial-gradient(circle, rgba(212,175,55,0.22), transparent);
+      color: var(--gold-light);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      background: linear-gradient(to right, var(--gold-light), var(--gold-main), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .offer-pill {
+      display: block;
+      text-align: center;
+      margin-bottom: 14px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Dedicated 6th Service Reward Card */
+    .reward-highlight-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(20, 19, 16, 0.95));
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .reward-highlight-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reward-highlight-body {
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .reward-highlight-body span {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: #0d0d0f;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    optgroup {
+      background: #151518;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    option {
+      background: #0d0d0f;
+      color: var(--text-main);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-dark));
+      color: #111;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .customer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .progress-banner {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .progress-count {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .progress-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stamp-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 1.5px dashed rgba(212, 175, 55, 0.4);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .stamp-slot.filled {
+      border: 1.5px solid var(--gold-light);
+      background: radial-gradient(circle, rgba(212,175,55,0.28) 0%, rgba(212,175,55,0.08) 100%);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.22);
+    }
+
+    .stamp-slot.reward-slot {
+      border-color: var(--gold-main);
+    }
+
+    .stamp-icon {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--gold-light);
+    }
+
+    .stamp-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stamp-slot.filled .stamp-label {
+      color: var(--gold-light);
+    }
+
+    .social-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--card-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cust-item {
+      background: var(--card-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+    }
+
+    .wa-btn {
+      background: rgba(37, 211, 102, 0.15);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #4ade80;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .qr-box {
+      background: #fff;
+      padding: 12px;
+      border-radius: 16px;
+      width: 196px;
+      height: 196px;
+      margin: 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--gold-main);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b1a16;
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      z-index: 999;
+      display: none;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printable-standee, #printable-standee * { visibility: visible; }
+      #printable-standee {
+        position: fixed;
+        inset: 0;
+        background: #111 !important;
+        color: #f3d78a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <button class="tab-btn active" onclick="switchTab('customer')">Customer QR Scan</button>
+    <button class="tab-btn" onclick="switchTab('owner')">Owner Dashboard</button>
+    <button class="tab-btn" onclick="switchTab('standee')">Counter QR</button>
+  </div>
+
+  <div class="container">
+
+    <!-- ==================== VIEW 1: CUSTOMER LOYALTY CARD ==================== -->
+    <div id="view-customer" class="view active">
+      <div class="royal-card">
+
+        <!-- Male & Female Salon Banner Header -->
+        <div class="hero-banner">
+          <div class="model-badge" title="Men's Grooming">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f3d78a" stroke-width="1.6">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M5 20c0-3.8 3.1-7 7-7s7 3.2 7 7"/>
+              <path d="M9 9c1 1.5 5 1.5 6 0"/>
+            </svg>
+            <span style="font-size:8px; color:#f3d78a; font-weight:700; letter-spacing:0.5px;">MEN</span>
+          </div>
+
+          <div class="brand-header">
+            <div class="monogram">VY</div>
+            <div class="brand-title">VYBE UNISEX SALON</div>
+            <div class="brand-sub">Loyalty Privilege Card</div>
+          </div>
+
+          <div class="model-badge" title="Women's Beauty & Hair">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f3d78a" stroke-width="1.6">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/>
+              <path d="M7 7c-1 3-1 6 0 8M17 7c1 3 1 6 0 8"/>
+            </svg>
+            <span style="font-size:8px; color:#f3d78a; font-weight:700; letter-spacing:0.5px;">WOMEN</span>
+          </div>
+        </div>
+
+        <div class="offer-pill">5 Paid Services Karayein • 6th Service Bilkul FREE!</div>
+
+        <!-- Dedicated 6th Free Service Reward Box -->
+        <div class="reward-highlight-card">
+          <div class="reward-highlight-title">
+            <span>6th VISIT FREE REWARD DETAILS</span>
+            <span class="badge">100% FREE</span>
+          </div>
+          <div class="reward-highlight-body">
+            5 paid visits poore hone par 6th visit mein aapko <span>Hair Cut (Rs 99)</span>, <span>Shave (Rs 49)</span>, <span>Face Massage (Rs 149)</span>, ya <span>Face Scrub (Rs 199)</span> mein se koi bhi <span>1 service bilkul FREE</span> milegi!
+          </div>
+        </div>
+
+        <!-- Step 1: Quick Customer Login -->
+        <div id="login-section">
+          <div class="form-group">
+            <label>Aapka Naam (Full Name)</label>
+            <input type="text" id="cust-name" placeholder="e.g. Rahul Sharma" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number (WhatsApp)</label>
+            <input type="tel" id="cust-phone" maxlength="10" placeholder="10-digit mobile number" />
+          </div>
+          <button class="btn-gold" onclick="openCustomerCard()">Open My Stamp Card</button>
+          <p style="text-align:center; font-size:11px; color:var(--text-muted); margin-top:10px;">
+            No app download needed • Instant digital card
+          </p>
+        </div>
+
+        <!-- Step 2: Active Digital Stamp Card -->
+        <div id="card-section" style="display:none;">
+          <div class="customer-meta">
+            <div>
+              <div style="font-weight:700; font-size:15px;" id="display-name">Customer</div>
+              <div style="font-size:12px; color:var(--text-muted);" id="display-phone">+91 XXXXXXXXXX</div>
+            </div>
+            <button onclick="logoutCustomer()" style="background:none; border:1px solid var(--border-gold); color:var(--gold-light); padding:5px 10px; border-radius:8px; font-size:11px; cursor:pointer;">Change</button>
+          </div>
+
+          <div class="progress-banner">
+            <div class="progress-count" id="progress-text">0 of 6 Stamps Collected</div>
+            <div class="progress-desc" id="progress-subtext">5 paid visits ke baad 6th service FREE!</div>
+          </div>
+
+          <div class="stamps-grid" id="stamps-grid"></div>
+
+          <!-- Add Stamp Box with Complete Menu Card Services -->
+          <div id="add-stamp-box" style="background:rgba(0,0,0,0.35); border:1px solid var(--border-gold); border-radius:14px; padding:12px; margin-top:10px;">
+            <div class="form-group">
+              <label>Aaj Ki Service Select Karein (Full Menu)</label>
+              <select id="service-select">
+                <optgroup label="HAIR & BEARD">
+                  <option value="Hair Cut — Rs 99">Hair Cut — Rs 99</option>
+                  <option value="Shave — Rs 49">Shave — Rs 49</option>
+                  <option value="Hair Colour (Gel) — Rs 199">Hair Colour (Gel) — Rs 199</option>
+                  <option value="Hair Spa — Rs 399">Hair Spa — Rs 399</option>
+                  <option value="Streak Hair Colour — Rs 499">Streak Hair Colour — Rs 499</option>
+                  <option value="Hair Smooth — Rs 599">Hair Smooth — Rs 599</option>
+                </optgroup>
+                <optgroup label="FACE & SKIN CARE">
+                  <option value="Face Massage — Rs 149">Face Massage — Rs 149</option>
+                  <option value="Face Scrub — Rs 199">Face Scrub — Rs 199</option>
+                  <option value="Face D-Tan — Rs 299">Face D-Tan — Rs 299</option>
+                  <option value="Face Cleanup — Rs 299">Face Cleanup — Rs 299</option>
+                  <option value="Facial — Rs 399">Facial — Rs 399</option>
+                  <option value="Gold Facial — Rs 499">Gold Facial — Rs 499</option>
+                  <option value="Diamond Facial — Rs 499">Diamond Facial — Rs 499</option>
+                </optgroup>
+                <optgroup label="VALUE COMBOS (DIRECT BACHAT)">
+                  <option value="Combo 1: Hair Cut + Shave + Face Massage — Rs 249">1. Hair Cut + Shave + Face Massage — Rs 249 (Save Rs 48)</option>
+                  <option value="Combo 2: Hair Cut + Shave + Face Scrub — Rs 299">2. Hair Cut + Shave + Face Scrub — Rs 299 (Save Rs 48)</option>
+                  <option value="Combo 3: Hair Cut + Shave + Face D-Tan — Rs 399">3. Hair Cut + Shave + Face D-Tan — Rs 399 (Save Rs 48)</option>
+                  <option value="Combo 4: Hair Cut + Shave + Hair Spa — Rs 499">4. Hair Cut + Shave + Hair Spa — Rs 499 (Save Rs 48)</option>
+                  <option value="Combo 5: Hair Cut + Shave + Gold/Diamond Facial — Rs 579">5. Hair Cut + Shave + Gold / Diamond Facial — Rs 579 (Save Rs 68)</option>
+                  <option value="Combo 6: Hair Cut + Shave + Streak Hair Colour + Face Cleanup — Rs 749">6. Hair Cut + Shave + Streak Hair Colour + Face Cleanup — Rs 749 (Save Rs 197)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Staff Verification PIN (Counter Approval)</label>
+              <input type="password" id="staff-pin-input" maxlength="4" placeholder="Enter 4-digit Staff PIN" />
+            </div>
+            <button class="btn-gold" onclick="addStamp()">Verify PIN & Add 1 Stamp</button>
+          </div>
+
+          <!-- Redeem Box (Unlocks on 5 Paid Stamps -> 6th Free Service) -->
+          <div id="redeem-box" style="display:none; background:rgba(212,175,55,0.16); border:1.5px solid var(--gold-light); border-radius:14px; padding:14px; margin-top:10px; text-align:center;">
+            <div style="font-size:16px; font-weight:800; color:var(--gold-light); margin-bottom:4px;">6th SERVICE FREE UNLOCKED!</div>
+            <div style="font-size:12px; margin-bottom:10px; line-height:1.45;">
+              Apna Free Reward chunein aur counter par Staff PIN (9654) daal kar claim karein:
+            </div>
+            <div class="form-group" style="text-align:left;">
+              <label>Free Reward Service Chunein</label>
+              <select id="free-reward-select">
+                <option value="FREE Hair Cut (Worth Rs 99)">FREE Hair Cut (Worth Rs 99)</option>
+                <option value="FREE Shave (Worth Rs 49)">FREE Shave (Worth Rs 49)</option>
+                <option value="FREE Face Massage (Worth Rs 149)">FREE Face Massage (Worth Rs 149)</option>
+                <option value="FREE Face Scrub (Worth Rs 199)">FREE Face Scrub (Worth Rs 199)</option>
+              </select>
+            </div>
+            <input type="password" id="redeem-pin-input" maxlength="4" placeholder="Enter Staff PIN (9654)" style="margin-bottom:8px; text-align:center;" />
+            <button class="btn-gold" onclick="redeemFreeService()">Claim Free Service & Start New Card</button>
+          </div>
+
+          <!-- Post-Stamp Social & WhatsApp Actions (Only 9654120239) -->
+          <div class="social-actions">
+            <a class="btn-outline" href="https://www.google.com/search?q=VYBE+UNISEX+SALON" target="_blank">Rate on Google</a>
+            <a class="btn-outline" href="https://www.instagram.com/" target="_blank">Follow Instagram</a>
+          </div>
+          <a class="btn-outline" style="margin-top:8px; border-color:rgba(37,211,102,0.45); color:#4ade80;" href="https://wa.me/919654120239?text=Hi%20VYBE%20Unisex%20Salon%2C%20mujhe%20next%20appointment%20book%20karni%20hai." target="_blank">
+            Book Appointment on WhatsApp (9654120239)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: OWNER DASHBOARD ==================== -->
+    <div id="view-owner" class="view">
+      <div id="owner-lock" class="royal-card" style="text-align:center;">
+        <div class="monogram">VY</div>
+        <h3 style="color:var(--gold-light); margin-bottom:6px;">VYBE Owner CRM</h3>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Customer data & analytics dekhne ke liye Staff/Owner PIN daalein</p>
+        <input type="password" id="owner-pin-input" maxlength="4" placeholder="Enter PIN (9654)" style="text-align:center; margin-bottom:10px;" />
+        <button class="btn-gold" onclick="unlockOwner()">Unlock Dashboard</button>
+      </div>
+
+      <div id="owner-panel" style="display:none;">
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num" id="stat-customers">0</div>
+            <div class="stat-lbl">Total Customers</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-stamps">0</div>
+            <div class="stat-lbl">Stamps Issued</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-redeemed">0</div>
+            <div class="stat-lbl">Free Rewards</div>
+          </div>
+        </div>
+
+        <div class="royal-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="font-size:16px; color:var(--gold-light);">Customer Visit & Stamp Records</h3>
+            <span class="badge">PIN: 9654</span>
+          </div>
+          <div id="customer-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: PRINTABLE COUNTER QR STANDEE ==================== -->
+    <div id="view-standee" class="view">
+      <div id="printable-standee" class="royal-card" style="text-align:center;">
+        <div class="monogram">VY</div>
+        <div class="brand-title">VYBE UNISEX SALON</div>
+        <div class="brand-sub">Scan • Collect Stamps • Get 6th Service Free</div>
+
+        <div class="qr-box">
+          <canvas id="qr-canvas" width="168" height="168"></canvas>
+        </div>
+
+        <div style="background:rgba(212,175,55,0.12); border:1px solid var(--border-gold); border-radius:12px; padding:12px; margin:12px 0;">
+          <div style="font-size:15px; font-weight:800; color:var(--gold-light);">5 SERVICES PAR 6th SERVICE FREE!</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.5;">
+            1. Phone camera se QR scan karein<br/>
+            2. Apna digital stamp collect karein (No App Needed)<br/>
+            3. 6th visit par Hair Cut, Shave, Face Massage ya Scrub FREE payein
+          </div>
+        </div>
+
+        <div class="form-group" style="text-align:left; margin-top:10px;">
+          <label>Live Website URL (Online Host karne ke baad link dalein)</label>
+          <input type="text" id="custom-qr-url" placeholder="e.g. https://vybesalon.netlify.app" oninput="generateQRCode()" />
+        </div>
+
+        <div style="font-size:12px; color:var(--gold-light); font-weight:700; margin-bottom:12px;">
+          WhatsApp Appointments: 9654120239
+        </div>
+
+        <button class="btn-gold" onclick="window.print()">Print Counter Standee (A5 / Table Tent)</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Built-in QR Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script>
+    const STAFF_PIN = "9654";
+    const STORAGE_KEY = "vybe_salon_loyalty_db_v3";
+
+    function getDB() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+      const initial = {
+        customers: {
+          "9811223344": {
+            name: "Aarav Verma",
+            phone: "9811223344",
+            stamps: 4,
+            totalVisits: 4,
+            redeemedCount: 0,
+            lastService: "Combo 3: Hair Cut + Shave + Face D-Tan — Rs 399",
+            lastVisit: "25 Nov 2026"
+          },
+          "9876543210": {
+            name: "Sneha Kapoor",
+            phone: "9876543210",
+            stamps: 2,
+            totalVisits: 8,
+            redeemedCount: 1,
+            lastService: "Gold Facial — Rs 499",
+            lastVisit: "18 Nov 2026"
+          }
+        },
+        activePhone: null
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+      return initial;
+    }
+
+    function saveDB(db) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3200);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      if (tab === "customer") {
+        document.querySelectorAll(".tab-btn")[0].classList.add("active");
+        document.getElementById("view-customer").classList.add("active");
+      } else if (tab === "owner") {
+        document.querySelectorAll(".tab-btn")[1].classList.add("active");
+        document.getElementById("view-owner").classList.add("active");
+        renderOwnerDashboard();
+      } else {
+        document.querySelectorAll(".tab-btn")[2].classList.add("active");
+        document.getElementById("view-standee").classList.add("active");
+        generateQRCode();
+      }
+    }
+
+    function openCustomerCard() {
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim().replace(/\D/g, "");
+
+      if (!name || phone.length < 10) {
+        showToast("Kripya sahi naam aur 10-digit mobile number daalein.");
+        return;
+      }
+
+      const db = getDB();
+      if (!db.customers[phone]) {
+        db.customers[phone] = {
+          name: name,
+          phone: phone,
+          stamps: 0,
+          totalVisits: 0,
+          redeemedCount: 0,
+          lastService: "New Registration",
+          lastVisit: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+        };
+      } else {
+        db.customers[phone].name = name;
+      }
+      db.activePhone = phone;
+      saveDB(db);
+      renderCustomerCard();
+    }
+
+    function logoutCustomer() {
+      const db = getDB();
+      db.activePhone = null;
+      saveDB(db);
+      document.getElementById("login-section").style.display = "block";
+      document.getElementById("card-section").style.display = "none";
+    }
+
+    function renderCustomerCard() {
+      const db = getDB();
+      const phone = db.activePhone;
+      if (!phone || !db.customers[phone]) return;
+
+      const cust = db.customers[phone];
+      document.getElementById("login-section").style.display = "none";
+      document.getElementById("card-section").style.display = "block";
+
+      document.getElementById("display-name").textContent = cust.name;
+      document.getElementById("display-phone").textContent = "+91 " + cust.phone;
+
+      const grid = document.getElementById("stamps-grid");
+      grid.innerHTML = "";
+
+      for (let i = 1; i <= 6; i++) {
+        const slot = document.createElement("div");
+        const isReward = i === 6;
+        const isFilled = i <= cust.stamps || (isReward && cust.stamps >= 5);
+
+        slot.className = "stamp-slot" + (isFilled ? " filled" : "") + (isReward ? " reward-slot" : "");
+        if (isReward) {
+          slot.innerHTML = `
+            <div class="stamp-icon">${cust.stamps >= 5 ? "FREE" : "6th FREE"}</div>
+            <div class="stamp-label">${cust.stamps >= 5 ? "CLAIM NOW!" : "HairCut/Shave/Face"}</div>
+          `;
+        } else {
+          slot.innerHTML = `
+            <div class="stamp-icon">${i <= cust.stamps ? "DONE" : "#" + i}</div>
+            <div class="stamp-label">${i <= cust.stamps ? "STAMP " + i : "VISIT " + i}</div>
+          `;
+        }
+        grid.appendChild(slot);
+      }
+
+      if (cust.stamps >= 5) {
+        document.getElementById("progress-text").textContent = "6 of 6 — FREE SERVICE UNLOCKED!";
+        document.getElementById("progress-subtext").textContent = "Hair Cut, Shave, Face Massage ya Face Scrub FREE claim karein!";
+        document.getElementById("add-stamp-box").style.display = "none";
+        document.getElementById("redeem-box").style.display = "block";
+      } else {
+        const remaining = 5 - cust.stamps;
+        document.getElementById("progress-text").textContent = `${cust.stamps} of 6 Stamps Collected`;
+        document.getElementById("progress-subtext").textContent = `Sirf ${remaining} paid visit aur — phir 6th service FREE!`;
+        document.getElementById("add-stamp-box").style.display = "block";
+        document.getElementById("redeem-box").style.display = "none";
+      }
+    }
+
+    function addStamp() {
+      const pin = document.getElementById("staff-pin-input").value.trim();
+      if (pin !== STAFF_PIN) {
+        showToast("Galat Staff PIN! Counter staff se verify karwayein.");
+        return;
+      }
+
+      const db = getDB();
+      const cust = db.customers[db.activePhone];
+      if (!cust) return;
+
+      const service = document.getElementById("service-select").value;
+      cust.stamps = Math.min(5, cust.stamps + 1);
+      cust.totalVisits += 1;
+      cust.lastService = service;
+      cust.lastVisit = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      saveDB(db);
+      document.getElementById("staff-pin-input").value = "";
+      renderCustomerCard();
+
+      if (cust.stamps === 5) {
+        showToast("5 Stamps poore! 6th Free Service unlock ho gayi!");
+      } else {
+        showToast(`Stamp #${cust.stamps} added for ${cust.name}!`);
+      }
+    }
+
+    function redeemFreeService() {
+      const pin = document.getElementById("redeem-pin-input").value.trim();
+      if (pin !== STAFF_PIN) {
+        showToast("Galat Staff PIN!");
+        return;
+      }
+
+      const db = getDB();
+      const cust = db.customers[db.activePhone];
+      if (!cust) return;
+
+      const chosenFree = document.getElementById("free-reward-select").value;
+      cust.stamps = 0;
+      cust.redeemedCount += 1;
+      cust.totalVisits += 1;
+      cust.lastService = "Claimed: " + chosenFree;
+      cust.lastVisit = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      saveDB(db);
+      document.getElementById("redeem-pin-input").value = "";
+      renderCustomerCard();
+      showToast(`${chosenFree} Redeemed! Naya stamp card shuru ho gaya hai.`);
+    }
+
+    function unlockOwner() {
+      const pin = document.getElementById("owner-pin-input").value.trim();
+      if (pin !== STAFF_PIN) {
+        showToast("Invalid Owner PIN!");
+        return;
+      }
+      document.getElementById("owner-lock").style.display = "none";
+      document.getElementById("owner-panel").style.display = "block";
+      renderOwnerDashboard();
+    }
+
+    function renderOwnerDashboard() {
+      const db = getDB();
+      const list = Object.values(db.customers);
+
+      let totalStamps = 0;
+      let totalRedeemed = 0;
+      list.forEach(c => {
+        totalStamps += c.totalVisits;
+        totalRedeemed += c.redeemedCount;
+      });
+
+      document.getElementById("stat-customers").textContent = list.length;
+      document.getElementById("stat-stamps").textContent = totalStamps;
+      document.getElementById("stat-redeemed").textContent = totalRedeemed;
+
+      const container = document.getElementById("customer-list");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center;">Abhi koi customer registered nahi hai.</p>`;
+        return;
+      }
+
+      list.reverse().forEach(c => {
+        const waMsg = encodeURIComponent(
+          `Namaste ${c.name}! VYBE Unisex Salon mein aapke ${c.stamps}/6 loyalty stamps safe hain. Apna next visit book karein aur 6th service bilkul FREE payein! Call/WhatsApp: 9654120239`
+        );
+        const item = document.createElement("div");
+        item.className = "cust-item";
+        item.innerHTML = `
+          <div>
+            <div style="font-weight:700; font-size:14px;">${c.name} <span class="badge">${c.stamps}/6 Stamps</span></div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Phone: ${c.phone} • Visits: ${c.totalVisits} • Free Claimed: ${c.redeemedCount}</div>
+            <div style="font-size:11px; color:var(--gold-light); margin-top:3px;">Last: ${c.lastService} (${c.lastVisit})</div>
+          </div>
+          <a class="wa-btn" href="https://wa.me/91${c.phone}?text=${waMsg}" target="_blank">Remind</a>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function generateQRCode() {
+      const customUrl = document.getElementById("custom-qr-url").value.trim();
+      const targetUrl = customUrl || (window.location.href.startsWith("http") ? window.location.href : "https://wa.me/919654120239?text=VYBE%20Unisex%20Salon%20Loyalty%20Card");
+      if (window.QRious) {
+        new QRious({
+          element: document.getElementById("qr-canvas"),
+          value: targetUrl,
+          size: 168,
+          foreground: "#111111",
+          background: "#ffffff",
+          level: "H"
+        });
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      generateQRCode();
+      const db = getDB();
+      if (db.activePhone && db.customers[db.activePhone]) {
+        renderCustomerCard();
+      }
+    });
+  </script>
+</body>
+</html>
+
